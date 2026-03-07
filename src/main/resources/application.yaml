@@ -1,3 +1,19 @@
 spring:
   application:
     name: lovable
+#
+#  Connection details in application.yaml only for testing
+  datasource:
+    url: jdbc:postgresql://localhost:5432/testDB
+    username: testUser
+    password: password
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true

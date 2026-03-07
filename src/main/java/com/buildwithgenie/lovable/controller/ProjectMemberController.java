@@ -19,13 +19,13 @@ public class ProjectMemberController {
 
     private final ProjectMemberService projectMemberService;
 
-    @GetMapping("/")
-    public ResponseEntity<List<ProjectMember>> getProjectMember(@PathVariable Long projectId){  // TODO: Check if ProjectMember or MemberResponse
+    @GetMapping
+    public ResponseEntity<List<MemberResponse>> getProjectMember(@PathVariable Long projectId){
         Long userId = 1L;
         return ResponseEntity.ok(projectMemberService.getProjectMembers(projectId, userId));
     }
 
-    @PostMapping("/")
+    @PostMapping
     public ResponseEntity<MemberResponse> inviteMember(
             @PathVariable Long projectId,
             @RequestBody InviteMemberRequest request

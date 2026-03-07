@@ -18,7 +18,7 @@ import java.util.List;
 public class FileController {
     private final FileService fileService;
 
-    @GetMapping("/")
+    @GetMapping
     public ResponseEntity<List<FileNode>> getFileTree(@PathVariable Long projectId){
         Long userId = 1L;
         return ResponseEntity.ok(fileService.getFileTree(projectId, userId));

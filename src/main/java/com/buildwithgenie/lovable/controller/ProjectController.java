@@ -18,7 +18,7 @@ public class ProjectController {
 
     private final ProjectService projectService;
 
-    @GetMapping ("/")
+    @GetMapping
     public ResponseEntity<List<ProjectSummaryResponse>> getUserProjects(){
         Long userId = 1L;
         return ResponseEntity.ok(projectService.getUserProjects(userId));
@@ -30,13 +30,13 @@ public class ProjectController {
         return ResponseEntity.ok(projectService.getProjectById(id, userId));
     }
 
-    @PostMapping("/")
+    @PostMapping
     public ResponseEntity<ProjectResponse> createProject(@RequestBody ProjectRequest request){
         Long userId = 1L;
         return ResponseEntity.status(HttpStatus.CREATED).body(projectService.createProject(request, userId));
     }
 
-    @PatchMapping("/{id")
+    @PatchMapping("/{id}")
     public ResponseEntity<ProjectResponse> updateProject(
             @PathVariable Long id,
             @RequestBody ProjectRequest request){

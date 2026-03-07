@@ -1,0 +1,13 @@
+package com.buildwithgenie.lovable.service.impl;
+
+import com.buildwithgenie.lovable.dto.auth.UserProfileResponse;
+import com.buildwithgenie.lovable.service.UserService;
+import org.springframework.stereotype.Service;
+
+@Service
+public class UserServiceImpl implements UserService {
+    @Override
+    public UserProfileResponse getProfile(Long userId) {
+        return null;
+    }
+}

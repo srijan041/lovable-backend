@@ -6,7 +6,7 @@ import java.time.Instant;
 
 public record ProjectResponse(
         Long id,
-        Long name,
+        String name,
         Instant createdAt,
         Instant updatedAt,
         UserProfileResponse owner

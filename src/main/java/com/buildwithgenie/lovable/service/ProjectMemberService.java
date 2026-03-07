@@ -9,7 +9,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 
 public interface ProjectMemberService {
-    List<ProjectMember>  getProjectMembers(Long projectId, Long userId);    // TODO: Check if ProjectMember or MemberResponse
+    List<MemberResponse>  getProjectMembers(Long projectId, Long userId);
 
     MemberResponse inviteMember(Long projectId, InviteMemberRequest request, Long userId);
 
