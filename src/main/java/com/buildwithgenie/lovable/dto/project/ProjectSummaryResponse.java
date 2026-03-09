@@ -4,7 +4,7 @@ import java.time.Instant;
 
 public record ProjectSummaryResponse(
         Long id,
-        Long name,
+        String projectName,
         Instant createdAt,
         Instant updatedAt
 ) {
