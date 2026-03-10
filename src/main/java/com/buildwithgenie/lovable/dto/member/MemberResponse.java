@@ -10,6 +10,7 @@ public record MemberResponse(
         String name,
         String avatarUrl,
         ProjectMemberRole role,
-        Instant invitedAt
+        Instant invitedAt,
+        Instant acceptedAt
 ) {
 }
