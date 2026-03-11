@@ -3,7 +3,6 @@ package com.buildwithgenie.lovable.controller;
 import com.buildwithgenie.lovable.dto.member.InviteMemberRequest;
 import com.buildwithgenie.lovable.dto.member.MemberResponse;
 import com.buildwithgenie.lovable.dto.member.UpdateMemberRoleRequest;
-import com.buildwithgenie.lovable.entity.ProjectMember;
 import com.buildwithgenie.lovable.service.ProjectMemberService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -47,13 +46,14 @@ public class ProjectMemberController {
     }
 
     @DeleteMapping("/{memberId}")    // memberId nhi hota, use projectId + userId
-    public ResponseEntity<MemberResponse> deleteProjectMember(
+    public ResponseEntity<Void> deleteProjectMember(
             @PathVariable Long projectId,
             @PathVariable Long memberId
     )
     {
         Long userId = 1L;
-        return ResponseEntity.ok(projectMemberService.deleteProjectMember(projectId, memberId, userId));
+        projectMemberService.removeProjectMember(projectId, memberId, userId);
+        return ResponseEntity.noContent().build();
     }
 
 }
